@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a98bcf">
+<title>Rahma — The Graduation Issue</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600&display=swap');
+:root{--royal:#a98bcf;--lav:#d8c4ef;--pale:#f0e8f8;--ivory:#fff7ee;--plum:#74558f;--rose:#c98f9c;--ink:#493b54;--gold:#c9a45c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}.serif{font-family:'Playfair Display',serif}.script{font-family:'Caveat',cursive}
+.screen{min-height:100svh;display:none;position:relative;padding:34px 20px 100px;opacity:0;transform:translateY(14px);transition:opacity .48s ease,transform .48s ease}
+.screen.active{display:flex;opacity:1;transform:translateY(0)}.screen.leaving{display:flex;opacity:0;transform:translateY(-12px);position:absolute;inset:0;pointer-events:none}
+.wrap{width:min(100%,760px);margin:auto}.center{text-align:center}.eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--plum);font-weight:700}
+h1,h2,h3,p{margin-top:0}h1{font:600 clamp(2.6rem,10vw,5.3rem)/.98 'Playfair Display',serif;color:var(--plum);letter-spacing:-.04em}h2{font:600 clamp(2rem,7vw,3.5rem)/1.05 'Playfair Display',serif;color:var(--plum)}h3{font:600 1.25rem 'Playfair Display',serif}
+p{line-height:1.7}.muted{color:#887b8d}.tiny{font-size:.78rem}.rule{height:1px;background:#d8c9df;margin:24px auto;width:72%}
+.paper{background:rgba(255,255,255,.7);border:1px solid #e5d9e9;box-shadow:0 18px 50px #6f56801a;padding:28px;border-radius:5px;position:relative}
+.paper:before{content:"";position:absolute;inset:8px;border:1px solid #eadfea;pointer-events:none}
+.lily{width:100px;height:100px;display:block;margin:0 auto 18px}
+.btn{border:0;border-radius:999px;background:var(--plum);color:white;padding:13px 24px;font-weight:700;box-shadow:0 7px 18px #74558f33;transition:.2s}.btn:hover{transform:translateY(-2px);background:#604579}.btn.secondary{background:transparent;color:var(--plum);border:1px solid #bda9cd;box-shadow:none}
+.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#fff9f1eF;backdrop-filter:blur(12px);display:none;justify-content:center;gap:12px;border-top:1px solid #e9dfee}
+.bottom-nav.show{display:flex}.progress{position:fixed;z-index:19;top:0;left:0;right:0;height:8px;background:#eee4f3;display:none}.progress.show{display:block}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--lav),var(--royal));transition:width .4s}
+.cap{position:absolute;right:5%;top:-13px;font-size:22px}
+#envelope{background:radial-gradient(circle at 50% 38%,#f8efff,#e9dcf5 65%,#d8c4ef);align-items:center;justify-content:center;text-align:center}
+.mail{width:min(86vw,360px);height:225px;margin:38px auto 25px;position:relative;cursor:pointer;filter:drop-shadow(0 18px 18px #634c7928);transition:.5s}
+.mail-back{position:absolute;inset:0;background:#b89bd7;border-radius:9px}
+.mail-letter{position:absolute;left:8%;right:8%;bottom:10px;height:175px;background:#fffaf2;border:1px solid #eadfea;transition:transform .8s cubic-bezier(.2,.8,.2,1);padding:20px 10px;color:var(--plum);font-family:'Playfair Display',serif}
+.mail-front{position:absolute;inset:0;background:linear-gradient(145deg,#d4c0eb,#a98bcf);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);border-radius:8px}
+.mail-flap{position:absolute;inset:0;background:#c7afe2;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .55s;z-index:3}
+.seal{position:absolute;z-index:4;left:50%;top:52%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff5f1;border:2px solid #d8b8c7;display:grid;place-items:center;color:#a66f87;font-size:23px}
+.mail.open .mail-flap{transform:rotateX(180deg)}.mail.open .mail-letter{transform:translateY(-115px)}
+.dot{display:inline-block;width:9px;height:9px;background:#c85c70;border-radius:50%;margin-left:6px}
+#invite{background:var(--ivory);align-items:center}.invite-card{max-width:560px;margin:auto;padding:44px 30px;text-align:center}
+.invite-card h2{font-size:2.6rem}.invite-card .salute{font:600 1.45rem 'Playfair Display',serif;color:var(--plum)}
+.details{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:28px 0}.details div{min-width:120px}.details b{display:block;font-size:.68rem;letter-spacing:.15em;color:var(--rose);text-transform:uppercase;margin-bottom:6px}
+#reveal{background:linear-gradient(150deg,#f8f0ff,#fff7ee);align-items:center;overflow:hidden}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;top:-20px;width:7px;height:13px;background:var(--royal);animation:fall 2.6s ease-out forwards;opacity:.8}.confetti i:nth-child(3n){background:#d7a6b5}.confetti i:nth-child(4n){background:#d1b46d}
+@keyframes fall{to{transform:translateY(110vh) rotate(620deg);opacity:0}}
+.star{color:var(--gold);font-size:1.5rem;letter-spacing:.4em}
+.degree{font-size:1rem;letter-spacing:.17em;text-transform:uppercase;color:var(--plum);font-weight:700}
+.host-card{display:flex;align-items:center;gap:20px;max-width:590px;margin:25px auto;background:#fffaf4;border:1px solid #eadfea;padding:18px;border-radius:12px;text-align:left}
+.host-art{width:132px;flex:0 0 132px}.host-copy{flex:1}.host-copy h3{margin-bottom:4px}.host-copy p{margin-bottom:6px;font-size:.9rem}
+.magazine{background:var(--ivory);border:1px solid #e8dce9;padding:22px;box-shadow:0 16px 38px #735a8217;position:relative}
+.magazine:after{content:"";position:absolute;inset:8px;border:1px solid #eadfea;pointer-events:none}
+.mag-top{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #d9cadd;padding-bottom:10px;margin-bottom:18px;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--plum);font-weight:700}
+.profile-grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:center}
+.seal-mark{width:90px;height:90px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:14px auto;color:var(--plum);font:600 .75rem 'Playfair Display';text-align:center;outline:4px double #d9c18c;outline-offset:4px}
+.awards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}
+.award{background:#fffaf3;border:1px solid #e6d9e8;padding:18px;border-radius:10px;text-align:left;transition:.2s;position:relative}
+.award:hover{transform:translateY(-3px);box-shadow:0 10px 25px #72578418}.trophy{font-size:2.4rem}.award h3{margin:8px 0}.award-reveal{display:none;border-top:1px dashed #d8c4ef;margin-top:12px;padding-top:12px;line-height:1.6}.award.open .award-reveal{display:block}
+.family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:25px 0}
+.family-card{appearance:none;width:100%;min-width:0;background:linear-gradient(155deg,#fffdf9,#f4edf9);border:1px solid #e2d3e9;padding:12px 9px 14px;border-radius:13px;text-align:center;color:var(--ink);box-shadow:0 8px 22px #6f568012;display:flex;flex-direction:column;align-items:center;transition:transform .25s,border-color .25s,box-shadow .25s}
+.family-card:focus-visible{outline:3px solid #b89bd7;outline-offset:3px}.family-card:active{transform:scale(.98)}.family-card svg{width:100%;height:126px;max-width:180px;object-fit:contain}
+.family-role{font-size:.61rem;letter-spacing:.18em;font-weight:700;color:#a77d9b;margin:5px 0 7px}.family-title{font:600 clamp(.92rem,3.4vw,1.12rem)/1.2 'Playfair Display',serif;color:var(--plum);min-height:2.5em;display:grid;place-items:center}.family-hint{font-size:.65rem;letter-spacing:.06em;color:#9b8ba2;margin-top:8px}.family-detail{display:grid;grid-template-rows:0fr;opacity:0;max-height:0;overflow:hidden;font-size:.78rem;line-height:1.55;color:#6f5b78;transition:opacity .45s, max-height .5s;margin-top:0}
+.family-card.open{border-color:#b99bd4;box-shadow:0 12px 28px #74558f22;transform:translateY(-2px)}.family-card.open .family-detail{opacity:1;max-height:130px;margin-top:11px}.family-card.open .family-hint{color:var(--rose)}
+.family-heading{max-width:600px}.family-intro{text-align:center;font-size:.9rem}
+.shared{background:#f0e8f8;border-radius:8px;padding:18px;font:600 1.1rem 'Playfair Display';color:var(--plum);text-align:center}
+.note{max-width:560px;margin:auto;text-align:left;background:#fffaf4;border-left:3px solid var(--rose);padding:28px}
+#finale{background:radial-gradient(ellipse at 50% 43%,#f1e5ff 0%,#faf4ff 38%,#fff7ee 78%);align-items:center;text-align:center;overflow:hidden}
+.flower-instruction{font-size:.68rem;font-weight:700;letter-spacing:.28em;color:#8f6baa;margin:24px 0 2px}
+.bloom-button{border:0;background:none;padding:0;display:block;margin:0 auto;cursor:pointer;position:relative;isolation:isolate}
+.bloom-button svg{width:min(78vw,350px);height:auto;overflow:visible;display:block;filter:drop-shadow(0 15px 18px #8d70a526)}
+.flower-halo{opacity:.52;transform-origin:120px 103px;transition:opacity 2s,transform 2s}.flower-head{transform-origin:120px 110px;transition:transform 2.2s cubic-bezier(.16,.78,.2,1)}
+.petal-ring{transform-origin:100px 108px;transition:transform 2s cubic-bezier(.16,.78,.2,1),opacity 1.5s}
+.bloom-button:not(.bloomed) .outer{transform:scale(.48) rotate(-20deg);opacity:.8}.bloom-button:not(.bloomed) .middle{transform:scale(.42) rotate(18deg);opacity:.75}.bloom-button:not(.bloomed) .inner{transform:scale(.3) rotate(-12deg);opacity:.7}
+.bloom-button.bloomed .flower-head{transform:scale(1.05)}.bloom-button.bloomed .flower-halo{opacity:1;transform:scale(1.12)}
+.flower-sparkles{opacity:0;transition:opacity 1.4s 1s}.bloomed .flower-sparkles{opacity:1}
+.floating-petals{opacity:0;transition:opacity 1s 1.1s}.bloomed .floating-petals{opacity:.9;animation:petal-drift 4s ease-in-out infinite alternate}
+@keyframes petal-drift{from{transform:translateY(3px) rotate(-2deg)}to{transform:translateY(-9px) rotate(4deg)}}
+.final-message{opacity:0;transform:translateY(16px);transition:opacity 1.2s,transform 1.2s;max-width:520px;margin:4px auto;font:600 clamp(1.55rem,6vw,2.5rem)/1.25 'Playfair Display';color:var(--plum)}.final-message.show{opacity:1;transform:none}
+.botanical{position:absolute;opacity:.16;width:110px;pointer-events:none}.botanical.left{left:-10px;bottom:25px;transform:rotate(-20deg)}.botanical.right{right:-10px;top:25px;transform:rotate(160deg)}
+@media(min-width:650px){.screen{padding:50px 34px 110px}.profile-grid{grid-template-columns:1fr 1fr}.awards{grid-template-columns:repeat(3,1fr)}.family-grid{grid-template-columns:repeat(4,1fr)}.host-art{width:155px;flex-basis:155px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"><div class="progress-fill" id="progressFill"></div></div>
+<section class="screen active" id="envelope">
+ <div class="wrap center">
+  <div class="eyebrow">A little something for you</div>
+  <h1 style="font-size:clamp(2.8rem,11vw,4.6rem);margin:12px 0">YOU'VE GOT<br>MAIL<span class="dot"></span></h1>
+  <p class="muted">An invitation to a rather important celebration.</p>
+  <div class="mail" id="mail" role="button" tabindex="0" aria-label="Open the invitation">
+   <div class="mail-back"></div><div class="mail-letter">A formal invitation<br><span class="script" style="font-size:2rem">for Rahma</span></div>
+   <div class="mail-front"></div><div class="mail-flap"></div><div class="seal">✿</div>
+  </div>
+  <button class="btn" id="openMail">Open your mail</button>
+  <p class="tiny muted" style="margin-top:18px">P.S. This is not spam. It's important sibling business.</p>
+ </div>
+</section>
+
+<section class="screen" id="invite">
+ <div class="wrap invite-card paper">
+  <svg class="lily" viewBox="0 0 120 120" aria-hidden="true"><g fill="#f5eaf5" stroke="#a98bcf" stroke-width="1.5"><path d="M60 62C28 54 25 23 53 34c7 4 9 17 7 28"/><path d="M60 62C83 25 108 39 82 59c-8 6-16 6-22 3"/><path d="M60 62C92 78 83 105 62 83c-5-6-5-14-2-21"/><path d="M60 62C44 96 17 82 40 61c6-5 13-5 20-2"/><path d="M60 62C46 30 70 13 70 43c0 9-4 15-10 19"/></g><path d="M60 62L60 101" stroke="#8b9a75" stroke-width="2"/><circle cx="60" cy="62" r="4" fill="#c9a45c"/></svg>
+  <div class="eyebrow">A formal invitation</div><p class="salute">Dear Rahma,</p>
+  <h2>You are cordially invited</h2>
+  <p>to a celebration of your remarkable achievement.</p>
+  <div class="rule"></div>
+  <div class="details"><div><b>Date</b>Today</div><div><b>Location</b>Wherever you're celebrating</div></div>
+  <p class="script" style="font-size:1.7rem;color:var(--plum)">With warmest congratulations,<br>Your little sis</p>
+  <button class="btn" onclick="go(2)">Accept invitation</button>
+ </div>
+</section>
+
+<section class="screen" id="reveal">
+ <div class="confetti" id="confetti"></div>
+ <div class="wrap center">
+  <div class="star">✦ ✧ ✦</div><div class="eyebrow">The moment has arrived</div>
+  <h1 style="margin:18px 0">CONGRATULATIONS,<br>RAHMA!</h1>
+  <div class="degree">Medical Laboratory Scientist</div>
+  <p style="margin:24px auto;max-width:440px">A remarkable achievement. A very well-earned title. And one very proud family.</p>
+  <div class="script" style="font-size:2rem;color:var(--rose)">The graduation issue begins now.</div>
+ </div>
+</section>
+
+<section class="screen" id="host">
+ <div class="wrap center">
+  <div class="eyebrow">Your correspondent has arrived</div><h2>Meet the editor</h2>
+  <div class="host-card">
+   <svg class="host-art" viewBox="0 0 180 210" role="img" aria-label="Illustration of the sister of the graduate wearing a dusty rose hijab, without glasses">
+    <ellipse cx="90" cy="198" rx="58" ry="8" fill="#e8dce9"/>
+    <path d="M37 201Q40 150 67 140L113 140Q143 153 145 201Z" fill="#fff7ee" stroke="#d8c4ef" stroke-width="2"/>
+    <path d="M45 155Q24 98 53 47Q88 5 132 49Q159 98 128 158L113 139H66Z" fill="#c98f9c"/>
+    <ellipse cx="90" cy="93" rx="42" ry="49" fill="#b97e61"/>
+    <path d="M49 82Q46 25 91 26Q140 27 133 87Q120 55 93 52Q67 54 49 82" fill="#bd8496"/>
+    <path d="M49 84Q39 123 65 145L53 167Q20 130 35 80Z" fill="#c98f9c"/><path d="M132 84Q143 126 117 147L130 166Q162 127 146 80Z" fill="#c98f9c"/>
+    <path d="M62 87Q76 79 86 87M96 87Q109 79 119 87" fill="none" stroke="#5b3d38" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="75" cy="99" rx="9" ry="7" fill="#fff"/><ellipse cx="105" cy="99" rx="9" ry="7" fill="#fff"/><circle cx="77" cy="99" r="4" fill="#59413b"/><circle cx="103" cy="99" r="4" fill="#59413b"/>
+    <path d="M87 120Q94 124 101 119" fill="none" stroke="#7d4e4b" stroke-width="2" stroke-linecap="round"/><circle cx="116" cy="120" r="2" fill="#70453e"/>
+    <path d="M72 147L90 163L108 147" fill="#d8c4ef" stroke="#a98bcf"/><path d="M73 163L90 175L108 163" fill="none" stroke="#c9a45c" stroke-width="2"/>
+    <rect x="112" y="143" width="28" height="38" rx="2" fill="#fffaf2" stroke="#a98bcf" transform="rotate(8 112 143)"/><path d="M116 151l18 3M115 158l17 3" stroke="#a98bcf"/><path d="M126 178l-5 10 10-7" fill="#c98f9c"/>
+   </svg>
+   <div class="host-copy"><div class="eyebrow">The sister of the graduate</div><h3>Official Correspondent · Chief Hype Officer</h3><p id="typed">Reporting live from the most important graduation celebration of the year.</p></div>
+  </div>
+  <p class="muted tiny">She has a clipboard. She has opinions. She is taking this very seriously.</p>
+  <button class="btn" onclick="go(4)">Proceed to the feature</button>
+ </div>
+</section>
+
+<section class="screen" id="profile">
+ <div class="wrap magazine">
+  <div class="mag-top"><span>The graduation issue</span><span>Vol. 01 · Special edition</span></div>
+  <div class="profile-grid">
+   <div><div class="eyebrow">Cover story · The graduate</div><h2>Meet the woman<br>of the hour.</h2><p>Some achievements deserve more than a passing mention. This one gets the full magazine treatment.</p><div class="seal-mark">GEORGE<br>WASHINGTON<br>UNIVERSITY</div></div>
+   <div><svg viewBox="0 0 260 260" style="width:100%;max-width:260px;display:block;margin:auto" aria-label="Decorative diploma and graduation cap illustration"><circle cx="130" cy="130" r="106" fill="#f0e8f8"/><circle cx="130" cy="130" r="91" fill="none" stroke="#c9a45c" stroke-dasharray="2 5"/><path d="M66 117L130 84L194 117L130 150Z" fill="#74558f"/><path d="M85 128V169Q130 198 175 169V128L130 151Z" fill="#a98bcf"/><path d="M193 117V158" stroke="#c9a45c" stroke-width="3"/><circle cx="193" cy="162" r="5" fill="#c9a45c"/><path d="M91 73L130 54L169 73" fill="none" stroke="#c9a45c" stroke-width="3"/><rect x="98" y="174" width="64" height="40" rx="4" fill="#fffaf2" stroke="#a98bcf" transform="rotate(-8 98 174)"/><path d="M109 186l40-6M111 195l34-5" stroke="#a98bcf" stroke-width="2"/><path d="M149 205l13 5-4-14" fill="#c98f9c"/></svg><div class="eyebrow center">A milestone worth celebrating</div><h3 class="center">Medical Laboratory Scientist</h3><p class="center tiny muted">George Washington University</p></div>
+  </div>
+  <div class="rule"></div><p class="center script" style="font-size:1.8rem;color:var(--plum)">A whole lot of work. One very big moment.</p>
+ </div>
+</section>
+
+<section class="screen" id="awards">
+ <div class="wrap center"><div class="eyebrow">The editorial board has decided</div><h2>Official awards</h2><p class="muted">Three honours. Absolutely no appeals process.</p>
+  <div class="awards">
+   <button class="award" onclick="this.classList.toggle('open')"><div class="trophy">🏆</div><h3>The Lab Coat Royalty Award</h3><span class="eyebrow">Tap to reveal</span><div class="award-reveal">For making a seriously impressive achievement look almost casual. The crown is metaphorical. The respect is not.</div></button>
+   <button class="award" onclick="this.classList.toggle('open')"><div class="trophy">👑</div><h3>The Certified Big Deal Award</h3><span class="eyebrow">Tap to reveal</span><div class="award-reveal">For completing the mission, earning the title, and giving the rest of us something impressive to brag about.</div></button>
+   <button class="award" onclick="this.classList.toggle('open')"><div class="trophy">🎖️</div><h3>The Family's Pride Award</h3><span class="eyebrow">Tap to reveal</span><div class="award-reveal">For being celebrated loudly, loved endlessly, and officially declared a very big deal by the family committee.</div></button>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="family">
+ <div class="wrap magazine"><div class="mag-top"><span>People &amp; personalities</span><span>Family edition</span></div>
+  <div class="eyebrow">A very important feature</div><h2 class="family-heading">The family: an unofficial organisation.</h2>
+  <p class="muted family-intro">A distinguished panel. A questionable chain of command.</p>
+  <div class="family-grid">
+   <button class="family-card" aria-expanded="false" onclick="toggleFamily(this)">
+    <svg viewBox="0 0 180 160" role="img" aria-label="Father in a suit"><path d="M38 160Q42 105 90 103Q138 105 142 160Z" fill="#332b3a"/><path d="M70 111L90 136L110 111L124 160H56Z" fill="#fff7ee"/><path d="M82 119L90 132L98 119L94 160H86Z" fill="#a98bcf"/><path d="M50 82Q44 22 91 17Q139 22 130 86L119 117H61Z" fill="#493329"/><ellipse cx="90" cy="70" rx="35" ry="43" fill="#593725"/><path d="M55 59Q55 17 91 18Q128 18 125 62Q107 42 58 55" fill="#241f20"/><path d="M69 91Q90 108 111 91L105 107Q90 120 75 107Z" fill="#211a1b"/><path d="M63 66Q76 60 86 66M94 66Q104 60 117 66" fill="none" stroke="#3b2925" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="77" cy="74" rx="8" ry="6" fill="#fff"/><ellipse cx="103" cy="74" rx="8" ry="6" fill="#fff"/><circle cx="79" cy="74" r="4" fill="#59413b"/><circle cx="101" cy="74" r="4" fill="#59413b"/></svg>
+    <span class="family-role">FATHER</span><span class="family-title">The Chairman of the Board</span><span class="family-hint">Tap to open profile ✦</span><span class="family-detail">One of the people behind the scenes, present through the different chapters and part of the story that brought us here.</span>
+   </button>
+   <button class="family-card" aria-expanded="false" onclick="toggleFamily(this)">
+    <svg viewBox="0 0 180 160" role="img" aria-label="Smiling mother wearing a hijab"><path d="M38 160Q42 111 90 108Q138 111 142 160Z" fill="#c98f9c"/><path d="M43 85Q38 17 90 13Q142 17 137 85L126 143Q112 158 90 158Q66 158 54 143Z" fill="#a98bcf"/><ellipse cx="90" cy="75" rx="32" ry="42" fill="#a96f55"/><path d="M57 69Q55 27 90 25Q125 27 123 69Q109 48 90 48Q71 48 57 69" fill="#d8c4ef"/><path d="M61 90Q48 125 72 145M119 90Q132 125 108 145" fill="none" stroke="#c5a9df" stroke-width="8" stroke-linecap="round"/><path d="M64 69Q77 63 87 69M93 69Q103 63 116 69" fill="none" stroke="#5b3d38" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="78" cy="77" rx="8" ry="6" fill="#fff"/><ellipse cx="102" cy="77" rx="8" ry="6" fill="#fff"/><circle cx="80" cy="77" r="4" fill="#59413b"/><circle cx="100" cy="77" r="4" fill="#59413b"/><path d="M77 94Q90 108 103 94" fill="none" stroke="#70413c" stroke-width="3" stroke-linecap="round"/></svg>
+    <span class="family-role">MOTHER</span><span class="family-title">The Executive Director of Everything</span><span class="family-hint">Tap to open profile ✦</span><span class="family-detail">A constant in the family story, through the ordinary days, the big occasions, and everything in between.</span>
+   </button>
+   <button class="family-card" aria-expanded="false" onclick="toggleFamily(this)">
+    <svg viewBox="0 0 180 160" role="img" aria-label="Big brother in casual clothes"><path d="M36 160Q42 106 90 105Q138 106 144 160Z" fill="#8d9c85"/><path d="M50 78Q42 22 91 17Q140 22 130 86L119 112H61Z" fill="#593e30"/><ellipse cx="90" cy="70" rx="34" ry="42" fill="#986047"/><path d="M56 60Q54 20 91 19Q128 20 124 61Q103 40 58 55" fill="#292323"/><path d="M72 91Q90 104 108 91L102 105Q90 114 78 105Z" fill="#34231f"/><path d="M63 66Q76 60 86 66M94 66Q104 60 117 66" fill="none" stroke="#3b2925" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="77" cy="74" rx="8" ry="6" fill="#fff"/><ellipse cx="103" cy="74" rx="8" ry="6" fill="#fff"/><circle cx="79" cy="74" r="4" fill="#59413b"/><circle cx="101" cy="74" r="4" fill="#59413b"/></svg>
+    <span class="family-role">BIG BROTHER</span><span class="family-title">Independent Affairs Department</span><span class="family-hint">Tap to open profile ✦</span><span class="family-detail">Making a rare appearance in this particular edition. His contribution to the family archives remains on record.</span>
+   </button>
+   <button class="family-card" aria-expanded="false" onclick="toggleFamily(this)">
+    <svg viewBox="0 0 180 160" role="img" aria-label="Little sister in dusty rose hijab, without glasses"><path d="M37 160Q40 115 67 108L113 108Q143 117 145 160Z" fill="#fff7ee" stroke="#d8c4ef" stroke-width="2"/><path d="M45 118Q24 76 53 32Q88 0 132 34Q159 77 128 120L113 107H66Z" fill="#c98f9c"/><ellipse cx="90" cy="72" rx="37" ry="43" fill="#b97e61"/><path d="M53 63Q50 14 91 13Q136 14 129 66Q115 40 93 37Q68 39 53 63" fill="#bd8496"/><path d="M56 65Q43 99 66 122M124 65Q139 99 115 122" fill="none" stroke="#c98f9c" stroke-width="10"/><path d="M63 69Q76 62 86 69M96 69Q109 62 119 69" fill="none" stroke="#5b3d38" stroke-width="3" stroke-linecap="round"/><ellipse cx="75" cy="81" rx="8" ry="6" fill="#fff"/><ellipse cx="105" cy="81" rx="8" ry="6" fill="#fff"/><circle cx="77" cy="81" r="4" fill="#59413b"/><circle cx="103" cy="81" r="4" fill="#59413b"/><path d="M85 105Q94 111 102 104" fill="none" stroke="#7d4e4b" stroke-width="2"/><circle cx="116" cy="105" r="2" fill="#70453e"/></svg>
+    <span class="family-role">LITTLE SIS</span><span class="family-title">Chief Hype Officer</span><span class="family-hint">Tap to open profile ✦</span><span class="family-detail">The person behind this little project, responsible for the planning, the details, and perhaps a little more effort than strictly necessary.</span>
+   </button>
+  </div>
+  <div class="shared">“We're so proud of you, Mama! Congratulations on your amazing achievement. We love you!”</div>
+ </div>
+</section>
+
+<section class="screen" id="note">
+ <div class="wrap"><div class="eyebrow center">A note from the editor</div><h2 class="center">A few words.<br>Don't get used to it.</h2>
+  <div class="note"><p>Well, Mama. Medical Laboratory Scientist. Fancy title, big achievement. Not bad at all.</p><p>I was obviously going to make a whole magazine about you. A normal congratulations message simply wouldn't have been dramatic enough.</p><p>But seriously, congratulations. I'm really proud of you. Now please enjoy your moment. You've earned it.</p><p class="script" style="font-size:1.7rem;color:var(--plum);margin-bottom:0">Your little sis ♡</p></div>
+ </div>
+</section>
+
+<section class="screen" id="finale">
+ <div class="wrap">
+  <div class="eyebrow">One last thing</div><h2>For you, Mama.</h2><p class="flower-instruction">TAP THE FLOWER</p>
+  <button class="bloom-button" id="bloom" aria-label="Open the lilac ranunculus flower"><svg viewBox="0 0 240 260" role="img" aria-label="A many-layered lilac ranunculus flower">
+ <defs><radialGradient id="flowerGlow"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#e8d7fa" stop-opacity=".5"/><stop offset="1" stop-color="#e8d7fa" stop-opacity="0"/></radialGradient><linearGradient id="stemGrad" x1="0" x2="1"><stop stop-color="#87977a"/><stop offset="1" stop-color="#b4bd9b"/></linearGradient></defs>
+ <circle class="flower-halo" cx="120" cy="103" r="105" fill="url(#flowerGlow)"/>
+ <path d="M120 126 Q118 187 126 245" stroke="url(#stemGrad)" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M124 202Q83 167 55 190Q78 224 124 202Z" fill="#a8b596" stroke="#87977a" stroke-width="1.5"/><path d="M123 218Q151 176 185 185Q168 220 123 218Z" fill="#bbc5a5" stroke="#87977a" stroke-width="1.5"/>
+ <g class="flower-head"><g class="petal-ring outer" fill="#c9a9e8" stroke="#9e7bc3" stroke-width="1.15"><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(0.0 100 108)"/><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(25.714285714285715 100 108)"/><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(51.42857142857143 100 108)"/><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(77.14285714285714 100 108)"/><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(102.85714285714286 100 108)"/><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(128.57142857142858 100 108)"/><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(154.28571428571428 100 108)"/><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(180.0 100 108)"/><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(205.71428571428572 100 108)"/><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(231.42857142857142 100 108)"/><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(257.14285714285717 100 108)"/><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(282.85714285714283 100 108)"/><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(308.57142857142856 100 108)"/><path d="M100 111 C77 91 67 53 88 27 C96 17 104 17 112 28 C133 55 122 91 100 111Z" transform="rotate(334.2857142857143 100 108)"/></g><g class="petal-ring middle" fill="#e2c9f4" stroke="#b18dcc" stroke-width="1.15"><path d="M100 111 C80 92 79 62 94 43 C98 37 103 37 107 43 C122 63 120 92 100 111Z" transform="rotate(15.0 100 108)"/><path d="M100 111 C80 92 79 62 94 43 C98 37 103 37 107 43 C122 63 120 92 100 111Z" transform="rotate(45.0 100 108)"/><path d="M100 111 C80 92 79 62 94 43 C98 37 103 37 107 43 C122 63 120 92 100 111Z" transform="rotate(75.0 100 108)"/><path d="M100 111 C80 92 79 62 94 43 C98 37 103 37 107 43 C122 63 120 92 100 111Z" transform="rotate(105.0 100 108)"/><path d="M100 111 C80 92 79 62 94 43 C98 37 103 37 107 43 C122 63 120 92 100 111Z" transform="rotate(135.0 100 108)"/><path d="M100 111 C80 92 79 62 94 43 C98 37 103 37 107 43 C122 63 120 92 100 111Z" transform="rotate(165.0 100 108)"/><path d="M100 111 C80 92 79 62 94 43 C98 37 103 37 107 43 C122 63 120 92 100 111Z" transform="rotate(195.0 100 108)"/><path d="M100 111 C80 92 79 62 94 43 C98 37 103 37 107 43 C122 63 120 92 100 111Z" transform="rotate(225.0 100 108)"/><path d="M100 111 C80 92 79 62 94 43 C98 37 103 37 107 43 C122 63 120 92 100 111Z" transform="rotate(255.0 100 108)"/><path d="M100 111 C80 92 79 62 94 43 C98 37 103 37 107 43 C122 63 120 92 100 111Z" transform="rotate(285.0 100 108)"/><path d="M100 111 C80 92 79 62 94 43 C98 37 103 37 107 43 C122 63 120 92 100 111Z" transform="rotate(315.0 100 108)"/><path d="M100 111 C80 92 79 62 94 43 C98 37 103 37 107 43 C122 63 120 92 100 111Z" transform="rotate(345.0 100 108)"/></g><g class="petal-ring inner" fill="#f4e5fb" stroke="#c5a6dc" stroke-width="1.15"><path d="M100 111 C85 94 88 72 97 59 C100 55 103 55 106 60 C115 74 114 95 100 111Z" transform="rotate(10.0 100 108)"/><path d="M100 111 C85 94 88 72 97 59 C100 55 103 55 106 60 C115 74 114 95 100 111Z" transform="rotate(50.0 100 108)"/><path d="M100 111 C85 94 88 72 97 59 C100 55 103 55 106 60 C115 74 114 95 100 111Z" transform="rotate(90.0 100 108)"/><path d="M100 111 C85 94 88 72 97 59 C100 55 103 55 106 60 C115 74 114 95 100 111Z" transform="rotate(130.0 100 108)"/><path d="M100 111 C85 94 88 72 97 59 C100 55 103 55 106 60 C115 74 114 95 100 111Z" transform="rotate(170.0 100 108)"/><path d="M100 111 C85 94 88 72 97 59 C100 55 103 55 106 60 C115 74 114 95 100 111Z" transform="rotate(210.0 100 108)"/><path d="M100 111 C85 94 88 72 97 59 C100 55 103 55 106 60 C115 74 114 95 100 111Z" transform="rotate(250.0 100 108)"/><path d="M100 111 C85 94 88 72 97 59 C100 55 103 55 106 60 C115 74 114 95 100 111Z" transform="rotate(290.0 100 108)"/><path d="M100 111 C85 94 88 72 97 59 C100 55 103 55 106 60 C115 74 114 95 100 111Z" transform="rotate(330.0 100 108)"/></g><g class="flower-heart"><circle cx="100" cy="108" r="17" fill="#d7b3d7" stroke="#a982b9" stroke-width="1.5"/><circle cx="100" cy="108" r="11" fill="#e8c98c"/><g fill="#fff2c9"><circle cx="107.0" cy="108.0" r="1.8"/><circle cx="104.9" cy="112.9" r="1.8"/><circle cx="100.0" cy="115.0" r="1.8"/><circle cx="95.1" cy="112.9" r="1.8"/><circle cx="93.0" cy="108.0" r="1.8"/><circle cx="95.1" cy="103.1" r="1.8"/><circle cx="100.0" cy="101.0" r="1.8"/><circle cx="104.9" cy="103.1" r="1.8"/></g></g></g>
+ <g class="flower-sparkles" fill="#c9a45c"><path d="M27 69l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M207 46l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M207 147l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><circle cx="44" cy="139" r="2.5"/><circle cx="187" cy="104" r="2"/></g>
+ <g class="floating-petals"><ellipse cx="28" cy="118" rx="5" ry="10" fill="#d8c0ef" transform="rotate(-35 28 118)"/><ellipse cx="207" cy="116" rx="5" ry="10" fill="#c8a9e6" transform="rotate(35 207 116)"/><ellipse cx="53" cy="39" rx="4" ry="8" fill="#e8d7f6" transform="rotate(-25 53 39)"/></g>
+</svg></button>
+  <div class="final-message" id="finalMessage">Here's to everything you've achieved, and everything still waiting for you.</div>
+  <p class="script" style="font-size:1.7rem;color:var(--rose);margin-top:26px">With all my love, your little sis ♡</p>
+ </div>
+</section>
+
+<div class="bottom-nav" id="nav"><button class="btn secondary" id="back">Back</button><button class="btn" id="next">Next</button></div>
+<script>
+const ids=['envelope','invite','reveal','host','profile','awards','family','note','finale'];let current=0;
+const $=id=>document.getElementById(id);
+function go(n){if(n<1||n>=ids.length)return;const old=$(ids[current]),next=$(ids[n]);old.classList.remove('active');old.classList.add('leaving');setTimeout(()=>old.classList.remove('leaving'),520);next.classList.add('active');current=n;update();window.scrollTo({top:0,behavior:'smooth'});if(n===2)burst();if(n===3)typeHost();}
+function update(){ $('nav').classList.toggle('show',current>0);$('progress').classList.toggle('show',current>0);$('progressFill').style.width=(current/(ids.length-1)*100)+'%';$('back').disabled=current===1;$('back').style.opacity=current===1?.4:1;$('next').style.display=current===ids.length-1?'none':'inline-block';}
+$('openMail').addEventListener('click',openEnvelope);$('mail').addEventListener('click',openEnvelope);$('mail').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}});
+function openEnvelope(){if($('mail').classList.contains('open'))return;$('mail').classList.add('open');$('openMail').textContent='Opening…';setTimeout(()=>{go(1);$('openMail').textContent='Open your mail';},850);}
+$('back').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);
+function burst(){const c=$('confetti');c.innerHTML='';for(let i=0;i<46;i++){const el=document.createElement('i');el.style.left=Math.random()*100+'%';el.style.animationDelay=(Math.random()*.55)+'s';el.style.transform='rotate('+Math.random()*180+'deg)';c.appendChild(el);}setTimeout(()=>c.innerHTML='',3300);}
+function typeHost(){const p=$('typed'),full='Reporting live from the most important graduation celebration of the year.';if(p.dataset.done)return;p.dataset.done='1';p.textContent='';let i=0;const timer=setInterval(()=>{p.textContent+=full[i++];if(i>=full.length)clearInterval(timer);},24);}
+function toggleFamily(card){const wasOpen=card.classList.contains('open');document.querySelectorAll('.family-card').forEach(c=>{c.classList.remove('open');c.setAttribute('aria-expanded','false');});if(!wasOpen){card.classList.add('open');card.setAttribute('aria-expanded','true');}}
+$('bloom').onclick=()=>{const flower=$('bloom');if(flower.classList.contains('bloomed'))return;flower.classList.add('bloomed');flower.setAttribute('aria-label','The lilac ranunculus has bloomed');setTimeout(()=>$('finalMessage').classList.add('show'),2300);};
+update();
+</script>
+</body></html> 
